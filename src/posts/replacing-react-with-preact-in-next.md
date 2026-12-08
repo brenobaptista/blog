@@ -8,7 +8,7 @@ This may not work if certain features of React are required in production, so te
 
 It is very simple to do that:
 
-1. Install Preact using `yarn add preact`, `npm install preact` or `pnpm install preact`.
+1. Install the `preact` package using your preferred package manager.
 
 2. Create `next.config.js` with the following code:
 
@@ -31,7 +31,7 @@ module.exports = {
 
 ## The Result
 
-You can run `yarn build` to check the bundle size difference.
+Build the project to check the bundle size difference.
 
 - Before:
 
