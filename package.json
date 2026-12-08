@@ -10,7 +10,7 @@
     "prettier": "prettier --write src",
     "typecheck": "tsc --noEmit",
     "prepare": "husky",
-    "dependencies": "pnpm update -i --latest"
+    "dependencies": "bun update -i --latest"
   },
   "dependencies": {
     "date-fns": "4.1.0",

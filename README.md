@@ -13,10 +13,10 @@
 
 ```
 Install dependencies:
-$ pnpm install
+$ bun install
 
 Serve with hot reload at localhost:3000
-$ pnpm dev
+$ bun dev
 ```
 
 ## Author

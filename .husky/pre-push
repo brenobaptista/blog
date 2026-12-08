@@ -1,1 +1,1 @@
-pnpm typecheck
+bun typecheck
