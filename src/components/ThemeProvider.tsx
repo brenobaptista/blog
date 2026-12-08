@@ -12,15 +12,13 @@ const Provider = ({ children }: IThemeProvider) => {
   const [theme, setTheme] = useState<DefaultTheme>(dracula)
 
   useEffect(() => {
-    const storageValue = localStorage.getItem('theme')
-
-    if (storageValue && JSON.parse(storageValue).mode === 'retro') {
+    if (localStorage.getItem('theme') === 'retro') {
       setTheme(retro)
     }
   }, [])
 
   useEffect(() => {
-    localStorage.setItem('theme', JSON.stringify(theme))
+    localStorage.setItem('theme', theme.mode)
   }, [theme])
 
   const toggleTheme = () => {
