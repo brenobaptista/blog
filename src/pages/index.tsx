@@ -39,7 +39,13 @@ interface IHome {
 }
 
 const Home = ({ allPostsData }: IHome) => {
-  const [posts, setPosts] = useState<Post[]>(allPostsData)
+  const [query, setQuery] = useState('')
+
+  const posts = allPostsData.filter(({ title, description, date }) =>
+    `${title} ${description} ${date}`
+      .toLowerCase()
+      .includes(query.toLowerCase())
+  )
 
   return (
     <Layout>
@@ -90,7 +96,7 @@ const Home = ({ allPostsData }: IHome) => {
       <section>
         <BlogHeader>
           <h2>Blog</h2>
-          <Search allPostsData={allPostsData} setPosts={setPosts} />
+          <Search value={query} onChange={setQuery} />
         </BlogHeader>
         <CardsWrapper>
           {posts.length ? (
