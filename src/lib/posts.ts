@@ -77,19 +77,10 @@ const getMorePosts = (currentPostId: string): MorePosts => {
     post => post.id === currentPostId
   )
 
-  let nextPost: Post | null = null
-  let previousPost: Post | null = null
-
-  if (currentPostIndex === 0) {
-    previousPost = allPostsData[currentPostIndex + 1]
-  } else if (currentPostIndex === allPostsData.length - 1) {
-    nextPost = allPostsData[currentPostIndex - 1]
-  } else {
-    nextPost = allPostsData[currentPostIndex - 1]
-    previousPost = allPostsData[currentPostIndex + 1]
+  return {
+    nextPost: allPostsData[currentPostIndex - 1] ?? null,
+    previousPost: allPostsData[currentPostIndex + 1] ?? null
   }
-
-  return { nextPost, previousPost }
 }
 
 export const getPostData = async (id: string): Promise<PostData> => {
