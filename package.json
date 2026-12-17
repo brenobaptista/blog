@@ -26,7 +26,6 @@
     "remark-rehype": "^11.1.2",
     "remark-toc": "^9.0.0",
     "styled-components": "6.1.19",
-    "stylis": "^4.0.0",
     "unified": "^11.0.5"
   },
   "devDependencies": {
