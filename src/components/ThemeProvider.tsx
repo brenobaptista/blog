@@ -17,12 +17,11 @@ const Provider = ({ children }: IThemeProvider) => {
     }
   }, [])
 
-  useEffect(() => {
-    localStorage.setItem('theme', theme.mode)
-  }, [theme])
-
   const toggleTheme = () => {
-    setTheme(theme.mode === 'retro' ? dracula : retro)
+    const nextTheme = theme.mode === 'retro' ? dracula : retro
+
+    setTheme(nextTheme)
+    localStorage.setItem('theme', nextTheme.mode)
     localStorage.setItem('hasToggledTheme', 'true')
   }
 
