@@ -5,7 +5,7 @@
 ## Features
 
 - Next.js.
-- Styled Components and themes (90's and Dracula).
+- Styled Components and themes (Dracula and Retro).
 - TypeScript.
 - ESLint + Prettier + Husky + Lint Staged.
 
