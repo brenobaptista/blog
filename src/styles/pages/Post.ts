@@ -1,6 +1,10 @@
 import styled from 'styled-components'
 
 export const Body = styled.div`
+  a {
+    text-decoration: underline;
+  }
+
   img {
     margin-left: auto;
     margin-right: auto;

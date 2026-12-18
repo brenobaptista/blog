@@ -10,7 +10,7 @@ The [acer-wmi-battery](https://github.com/frederik-h/acer-wmi-battery) repositor
 
 You can use this [fork with DKMS support](https://github.com/Diman119/acer-wmi-battery/tree/dkms) or check repositories for packages providing this module, such as the [AUR](https://aur.archlinux.org/packages?O=0&K=acer-wmi-battery-dkms) on Arch Linux (DKMS) or [Copr](https://copr.fedorainfracloud.org/coprs/asan/acer-modules) on Fedora (akmods).
 
-### Make health_mode persist between reboots (DKMS/akmods)
+## Make health_mode persist between reboots (DKMS/akmods)
 
 The `health_mode` value sometimes resets to 0, disabling the feature. Running the command below configures the module to always load with the `enable_health_mode=1` parameter on boot.
 
