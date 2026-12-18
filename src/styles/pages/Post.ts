@@ -183,12 +183,12 @@ export const MorePosts = styled.div`
 export const Card = styled.div`
   flex: 1;
   padding: 16px;
-  border: ${props =>
-    props.theme.mode === 'retro'
-      ? `1px solid ${props.theme.colors.selector}`
-      : 'none'};
+  border: 1px solid
+    ${props =>
+      props.theme.mode === 'retro'
+        ? props.theme.colors.selector
+        : props.theme.colors.altBackground};
   border-radius: 8px;
-  background-color: ${props => props.theme.colors.altBackground};
 
   &:first-child {
     text-align: right;
@@ -201,12 +201,6 @@ export const Card = styled.div`
   span {
     display: block;
     color: ${props => props.theme.colors.text};
-  }
-
-  a {
-    &:visited {
-      color: ${props => props.theme.colors.visited};
-    }
   }
 `
 

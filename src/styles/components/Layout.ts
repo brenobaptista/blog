@@ -22,7 +22,7 @@ export const Container = styled.div`
   }
 `
 
-export const Toolbar = styled.div`
+export const Toolbar = styled.header`
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;

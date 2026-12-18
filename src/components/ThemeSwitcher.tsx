@@ -28,27 +28,18 @@ const ThemeSwitcher = () => {
     return () => clearInterval(interval)
   }, [])
 
-  const handleKeyPress = (event: React.KeyboardEvent<HTMLLabelElement>) => {
-    if (event.key !== ' ') return
-
-    event.preventDefault()
-    toggleTheme()
-  }
-
   return (
     <Wrapper>
       <Label htmlFor='checkbox'>Retro mode</Label>
       <InvisibleCheckbox
         id='checkbox'
         type='checkbox'
+        role='switch'
         checked={theme.mode === 'retro'}
         onChange={toggleTheme}
       />
       <Background
         htmlFor='checkbox'
-        tabIndex={0}
-        onKeyDown={event => handleKeyPress(event)}
-        aria-label='Change the visual styles'
         $startAnnoyingAnimation={startAnnoyingAnimation}
       >
         <Toggle $startAnnoyingAnimation={startAnnoyingAnimation} />

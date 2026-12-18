@@ -14,9 +14,10 @@ export const Label = styled.label`
 
 export const InvisibleCheckbox = styled.input`
   position: absolute;
-  height: 0;
-  width: 0;
-  visibility: hidden;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
 `
 
 export const Background = styled.label<{ $startAnnoyingAnimation: boolean }>`
@@ -34,6 +35,11 @@ export const Background = styled.label<{ $startAnnoyingAnimation: boolean }>`
   background-color: ${props => props.theme.colors.primary};
   animation: ${props =>
     props.$startAnnoyingAnimation && `annoyingBackground 1.5s ease-in-out`};
+
+  ${InvisibleCheckbox}:focus-visible + & {
+    outline: 2px solid ${props => props.theme.colors.text};
+    outline-offset: 2px;
+  }
 
   @keyframes annoyingBackground {
     45%,
