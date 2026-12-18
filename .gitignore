@@ -35,3 +35,7 @@ yarn-error.log*
 
 # type checking
 tsconfig.tsbuildinfo
+
+# generated at build time
+/public/rss.xml
+/public/sitemap.xml
