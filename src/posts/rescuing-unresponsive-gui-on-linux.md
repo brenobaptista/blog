@@ -27,7 +27,7 @@ The solution is to go to one of the TTYs and kill the processes. I usually press
 
 To add an alias, go to your `.bashrc` or `.zshrc` and put this line somewhere at the end of the file:
 
-```bash[class="line-numbers"]
+```bash
 alias unfreeze="kill -9 -1"
 ```
 

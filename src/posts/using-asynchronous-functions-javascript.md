@@ -24,7 +24,7 @@ A `Promise` is in one of these states:
 
 When creating your promises from the ground up (like in your libraries), use the good old Promise with the help of `.then.catch`.
 
-```js[class="line-numbers"]
+```js
 // creating the promise
 const promise = () => new Promise((resolve, reject) => {
   setTimeout(() => resolve("Done!"), 1000)
@@ -42,7 +42,7 @@ promise()
 
 You can use .then.then.then... instead of using .then().catch() inside a .then multiple times.
 
-```js[class="line-numbers"]
+```js
 myPromise
   .then(handleFirst)
   .then(handleSecond)
@@ -60,7 +60,7 @@ When using a promise somebody else created, use `async/await`. It's just syntact
 
 `async` is used to tell JavaScript that the function is asynchronous, while `await` means "wait for this promise to resolve before running the next line of code".
 
-```js[class="line-numbers"]
+```js
 // imported oldPromise from a library or some file
 
 const newPromise = async () => {
@@ -80,7 +80,7 @@ const newPromise = async () => {
 
 Now that you understand async functions in JavaScript, let's analyze the **wrong** code below I found in real life:
 
-```js[class="line-numbers"]
+```js
 async fetchDashboardData(uid) {
   return await firebase
     .database()
@@ -98,7 +98,7 @@ We could use either of these three methods to fix that function:
 
 ### 1) Promise
 
-```js[class="line-numbers"]
+```js
 const fetchDashboardData = uid => new Promise((resolve, reject) => {
   firebase
     .database()
@@ -115,7 +115,7 @@ const fetchDashboardData = uid => new Promise((resolve, reject) => {
 
 ### 2) .then().catch()
 
-```js[class="line-numbers"]
+```js
 const fetchDashboardData = uid => {
   firebase
     .database()
@@ -132,7 +132,7 @@ const fetchDashboardData = uid => {
 
 ### 3) async/await
 
-```js[class="line-numbers"]
+```js
 const fetchDashboardData = async uid => {
   try {
     const snapshot = await firebase.database().ref(`dashboard/${uid}`).once('value')

@@ -6,7 +6,7 @@ date: '2021-10-02'
 
 First of all, adding a <abbr title="favorite icon">favicon</abbr> to your website used to be very simple. You'd just created a `.ico` file (which usually contains sizes 16x16, 32x32 and 48x48) and put it in the root directory. Then you would add to the `head` of your website:
 
-```markup[class="line-numbers"]
+```html
 <link rel="icon" href="./favicon.ico" type="image/x-icon">
 ```
 
@@ -31,7 +31,7 @@ Nowadays, a favicon is a far more advanced topic because we need to take care of
 
 - In the `<head>` element of your HTML document, insert:
 
-```markup[class="line-numbers"]
+```html
 <link rel='icon' href='/favicon.svg' type='image/svg+xml' />
 <link rel='apple-touch-icon' href='/apple-touch-icon.png' />
 <link rel='manifest' href='/site.webmanifest' />

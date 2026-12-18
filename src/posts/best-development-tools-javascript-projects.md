@@ -28,7 +28,7 @@ In <abbr title="Visual Studio Code">VSCode</abbr>, you can go to settings and us
 
 My `.prettierrc.json` configuration:
 
-```json[class="line-numbers"]
+```json
 {
   "semi": false,
   "singleQuote": true,
@@ -47,7 +47,7 @@ Instead of running ESLint and Prettier on the entire project every time, <dfn>Li
 
 My `.lintstagedrc.json` configuration:
 
-```json[class="line-numbers"]
+```json
 {
   "*.{ts,tsx}": "eslint --fix",
   "*.{ts,tsx}": "prettier --write"
@@ -63,13 +63,13 @@ My `.lintstagedrc.json` configuration:
 
 My `pre-commit` configuration (runs ESLint and Prettier):
 
-```json[class="line-numbers"]
+```json
 bun lint-staged
 ```
 
 My `pre-push` configuration (runs type-check and Jest):
 
-```json[class="line-numbers"]
+```json
 bun tsc --noEmit
 bun jest
 ```
@@ -85,7 +85,7 @@ Just install its extension and create a configuration file to make it work.
 
 My `.editorconfig` configuration:
 
-```json[class="line-numbers"]
+```json
 root = true
 
 [*]

@@ -8,7 +8,7 @@ date: '2021-05-29'
 
 You're going to create a "global state" to share data between components, like Redux. But unlike Redux, you don't need to install any external libraries because it comes with React since version 16.3. Also, it's way simpler to understand and implement in your code.
 
-```markup
+```text
 ---------------    ----------    ---------
 | Grandparent | -> | Parent | -> | Child |    (prop drilling)
 ---------------    ----------    ---------
@@ -26,7 +26,7 @@ The first step is to create the context. I suggest you put it in a `contexts` fo
 
 `src/contexts/ExampleContext.js`
 
-```js[class="line-numbers"]
+```js
 import { createContext } from 'react'
 
 const ExampleContext = createContext(null)
@@ -44,7 +44,7 @@ But remember that in your real-world website the provider will provide access to
 
 `src/components/HighComponent.js`
 
-```js[class="line-numbers"]
+```js
 import ClassComponent from './ClassComponent'
 import FunctionalComponent from './FunctionalComponent'
 import LegacyComponent from './LegacyComponent'
@@ -77,7 +77,7 @@ It's straighforward to consume contexts in a functional component.
 
 `src/components/FunctionalComponent.js`
 
-```js[class="line-numbers"]
+```js
 import { useContext } from 'react'
 import ExampleContext from '../contexts/ExampleContext'
 
@@ -100,7 +100,7 @@ You can also consume contexts in a class component, but it's a little bit harder
 
 `src/components/ClassComponent.js`
 
-```js[class="line-numbers"]
+```js
 import React, { Component } from 'react'
 import ExampleContext from '../contexts/ExampleContext'
 
@@ -135,7 +135,7 @@ The traditional way to retrieve context values was by wrapping the child compone
 
 `src/components/LegacyComponent.js`
 
-```js[class="line-numbers"]
+```js
 import React, { Component } from 'react'
 import ExampleContext from '../contexts/ExampleContext'
 

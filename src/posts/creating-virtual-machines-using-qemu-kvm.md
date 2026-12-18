@@ -30,7 +30,7 @@ Download the `.iso` file from the official website of the operating system you w
 
 Navigate to the directory where you downloaded the `.iso` file and run the following command in your terminal to boot the live system.
 
-```bash[class="command-line"]
+```bash
 qemu-system-x86_64 \
   --enable-kvm \
   -m 4G \
@@ -54,7 +54,7 @@ _The default graphics memory (16 MB) is insufficient to be able to support resol
 
 You can create a Bash script and use it every time you want to test a live system. After saving in a file `qemu-iso` and making it executable with `chmod +x qemu-iso` in the terminal, you can quickly test live `.iso` by passing it as a parameter like `qemu-iso linux.iso`.
 
-```bash[class="line-numbers"]
+```bash
 #!/bin/bash
 
 # Check if a file is provided as a parameter
@@ -89,7 +89,7 @@ qemu-system-x86_64 \
 
 You can create a `.qcow2` file that will act as a virtual data storage. Use `qemu-img` like this:
 
-```bash[class="command-line"]
+```bash
 qemu-img create -f qcow2 disk.qcow2 20G
 ```
 
@@ -101,7 +101,7 @@ Now you can modify the previous command to install the operating system in the v
 
 Add `-hda disk.qcow2` to our previous command and run the live system once again. This time it will recognize the new disk and you will have the option to install the system there.
 
-```bash[class="command-line"]
+```bash
 qemu-system-x86_64 \
   --enable-kvm \
   -m 4G \
@@ -114,7 +114,7 @@ qemu-system-x86_64 \
 
 You can create a Bash script and use it every time you want to install an operating system into the virtual data storage. After saving in a file `qemu-install` and making it executable with `chmod +x qemu-install` in the terminal, you can install OS to disk by passing them as a parameter like `qemu-install disk.qcow2 linux.iso`.
 
-```bash[class="line-numbers"]
+```bash
 #!/bin/bash
 
 # Check if 2 files are provided as parameters
@@ -153,7 +153,7 @@ qemu-system-x86_64 \
 
 After installing the operating system, you can boot from disk if you remove both `-boot d` and `-cdrom linux.iso` flags from our command.
 
-```bash[class="command-line"]
+```bash
 qemu-system-x86_64 \
   --enable-kvm \
   -m 4G \
@@ -164,7 +164,7 @@ qemu-system-x86_64 \
 
 You can create a Bash script and use it every time you want to start the virtual machine. After saving in a file `qemu-disk` and making it executable with `chmod +x qemu-disk` in the terminal, you can quickly boot any disk by passing it as a parameter like `qemu-disk disk.qcow2`.
 
-```bash[class="line-numbers"]
+```bash
 #!/bin/bash
 
 # Check if a file is provided as a parameter

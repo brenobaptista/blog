@@ -16,7 +16,7 @@ Implementing dark mode with Sass is impracticable because it is a preprocessor l
 
 To declare a CSS variable you will have to add a double dash before the name of that var:
 
-```css[class="line-numbers"]
+```css
 :root {
   --green-color: #1B4D3E;
 }
@@ -24,7 +24,7 @@ To declare a CSS variable you will have to add a double dash before the name of 
 
 To use the value of the CSS variable, we can use the `var` function:
 
-```css[class="line-numbers"]
+```css
 .green-component {
   background-color: var(--green-color);
 }
@@ -34,7 +34,7 @@ To use the value of the CSS variable, we can use the `var` function:
 
 Create a file called `_variables.scss`, so you can set up all CSS variables. Then import that file into your main `styles.scss` using [Sass partials](https://www.sass-lang.com/documentation/at-rules/use).
 
-```css[class="line-numbers"]
+```css
 :root {
   --font-primary: 'Montserrat', sans-serif;
   --font-secondary: 'Roboto', sans-serif;
@@ -62,7 +62,7 @@ Create a file called `_variables.scss`, so you can set up all CSS variables. The
 
 Then, in your JavaScript logic, you can add the class `dark` to the `html` tag. In [React](https://reactjs.org/) you can do something similar to this:
 
-```javascript[class="line-numbers"]
+```javascript
 // if theme is 'dark' then class is 'dark', if not then class is empty
 useEffect(() => {
   document.getElementsByTagName('html')[0].classList.toggle('dark', theme === 'dark')

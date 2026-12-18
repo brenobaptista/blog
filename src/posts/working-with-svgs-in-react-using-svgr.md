@@ -16,7 +16,7 @@ Just to make sure we're all on the same page:
 
 SVGs can be imported and used directly as a component in your code. The image is not loaded as a separate file. Instead, it's rendered along with the <abbr title="HyperText Markup Language">HTML</abbr>. Don't forget to check the [documentation](https://create-react-app.dev/docs/adding-images-fonts-and-files/#adding-svgs).
 
-```js[class="line-numbers"]
+```js
 import React from 'react';
 import { ReactComponent as Logo } from './logo.svg';
 
@@ -37,7 +37,7 @@ But, unfortunately, this approach only works with `create-react-app`, because it
 
 Here is an example of an SVG that I've transformed into a React component:
 
-```tsx[class="line-numbers"]
+```tsx
 interface Props {
   width: number
   height: number

@@ -14,7 +14,7 @@ Add `role='img'` attribute and `title` tag as the first child of the SVG.
 
 - SVG: `role='img'` + `<title>`
 
-```markup[class="line-numbers"]
+```html
 <svg
   xmlns='http://www.w3.org/2000/svg'
   viewBox='0 0 512 512'
@@ -38,7 +38,7 @@ Add `aria-hidden='true'` attribute in the SVG tag. If you still want to have a t
 - Button/Link: `aria-label='label here'`
 - SVG: `aria-hidden='true'` + (optional) `<title>`
 
-```markup[class="line-numbers"]
+```html
 <a
   href='mailto:hey@example.com'
   aria-label='Contact me by email'

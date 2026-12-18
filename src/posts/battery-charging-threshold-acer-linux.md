@@ -14,6 +14,6 @@ You can use this [fork with DKMS support](https://github.com/Diman119/acer-wmi-b
 
 The `health_mode` value sometimes resets to 0, disabling the feature. Running the command below configures the module to always load with the `enable_health_mode=1` parameter on boot.
 
-```bash[class="command-line"]
+```bash
 echo "options acer_wmi_battery enable_health_mode=1" | sudo tee /etc/modprobe.d/acer-wmi-battery.conf
 ```

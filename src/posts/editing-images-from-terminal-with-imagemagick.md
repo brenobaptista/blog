@@ -27,7 +27,7 @@ If you use GNU/Linux you probably don't need to install it, it probably already 
 
 You use the `convert` command to use ImageMagick (in newer versions you should use `magick` instead). You pass the image with its format and expect a new image (you can use whatever name you want) with a new format, like this:
 
-```bash[class="command-line"]
+```bash
 convert old-image.jpg new-image.png
 ```
 
@@ -35,13 +35,13 @@ convert old-image.jpg new-image.png
 
 You can pass the `-resize` flag to resize an image with a size in pixels or percentage. Also, you could [pass options](https://legacy.imagemagick.org/Usage/resize/) to ignore aspect ratio, for example.
 
-```bash[class="command-line"]
+```bash
 convert -resize 512x512 image.jpg resized-image.jpg
 ```
 
 You can even batch resize all images in a folder. In this example, I'm choosing 736 pixels for width and letting ImageMagick handle the height:
 
-```bash[class="command-line"]
+```bash
 convert -resize 736x ./*.jpg
 ```
 
@@ -55,7 +55,7 @@ Take this drawing of a black dog on a white background.
 
 Let's remove the background:
 
-```bash[class="command-line"]
+```bash
 convert -transparent white dog.jpg wrong-dog.png
 ```
 
@@ -65,7 +65,7 @@ Wait, what happened?! The background is not completely transparent.
 
 The problem is that the background is not 100% white, it has some light shades of gray. We told ImageMagick to only apply transparency to white color. To fix this, you can tweak with `-fuzz` flag so colors that are close to white will be considered white, like this:
 
-```bash[class="command-line"]
+```bash
 convert -transparent white -fuzz 30% \
 dog.jpg transparent-dog.png
 ```
@@ -78,7 +78,7 @@ dog.jpg transparent-dog.png
 
 Now, let's do the opposite and apply some color to the background:
 
-```bash[class="command-line"]
+```bash
 convert -background '#bd93f9' -flatten \
 transparent-dog.png purple-dog.jpg
 ```
@@ -89,7 +89,7 @@ transparent-dog.png purple-dog.jpg
 
 Let's crop the empty space around the image above:
 
-```bash[class="command-line"]
+```bash
 convert -trim purple-dog.jpg trimmed-dog.jpg
 ```
 
@@ -99,7 +99,7 @@ convert -trim purple-dog.jpg trimmed-dog.jpg
 
 You can optimize <abbr title="Joint Photographic Experts Group">JPG</abbr> images using the snippet below:
 
-```bash[class="command-line"]
+```bash
 convert image-unoptimized.jpg \
   -sampling-factor 4:2:0 \
   -strip \
@@ -115,7 +115,7 @@ This strategy focuses on following Google Lighthouse's guide on how to pass the 
 
 You can use ImageMagick to create simple images with text:
 
-```bash[class="command-line"]
+```bash
 convert -background '#0f1523' \
   -fill red \
   -font Fira-Code-Bold \

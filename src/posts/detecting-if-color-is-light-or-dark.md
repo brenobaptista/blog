@@ -33,7 +33,7 @@ Newer implementations use the [Rec. 709](https://en.wikipedia.org/wiki/Rec._709)
 
 In practice, we can convert to grayscale using [ImageMagick](/posts/editing-images-from-terminal-with-imagemagick):
 
-```bash[class="command-line"]
+```bash
 magick original.jpg -grayscale Average average.jpg
 magick original.jpg -grayscale Rec709Luma 709.jpg
 ```

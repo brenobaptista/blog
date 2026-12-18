@@ -16,7 +16,7 @@ This post is a high-level overview of my process, not a comprehensive guide. For
 
 This may take a while, as the repository is large.
 
-```bash[class="command-line"]
+```bash
 git clone https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
 ```
 
@@ -24,7 +24,7 @@ git clone https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
 
 Once you're happy with your changes, sign the commit using `--signoff` (required when contributing to the Linux kernel). Then, format the commit into a patch file using `git format-patch`.
 
-```bash[class="command-line"]
+```bash
 git commit -m "example message" --signoff
 
 git format-patch -1
@@ -34,7 +34,7 @@ git format-patch -1
 
 Perl is required to run two scripts: `checkpatch.pl` (which checks coding style and common issues) and `get_maintainer.pl` (which finds the appropriate maintainers and mailing lists for the patch).
 
-```bash[class="command-line"]
+```bash
 sudo dnf install perl # on Fedora
 
 ./scripts/checkpatch.pl 0001-patch-name.patch
@@ -46,7 +46,7 @@ sudo dnf install perl # on Fedora
 
 `git send-email` is often packaged separately from Git, so you may need to install it first. Then, configure it in your `~/.gitconfig` and use it to send the patch.
 
-```bash[class="command-line"]
+```bash
 sudo dnf install git-email # on Fedora
 
 # set it up (next section)
@@ -62,7 +62,7 @@ git send-email --confirm=always \
 
 Add the following to your `~/.gitconfig`:
 
-```bash[class="line-numbers"]
+```bash
 [sendemail]
 smtpuser = your_email_address@gmail.com
 smtpserver = smtp.googlemail.com

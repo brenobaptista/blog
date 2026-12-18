@@ -16,7 +16,7 @@ To resolve this, we need to manually specify the appropriate HDA model, which te
 
 Running the following command on the terminal will return a list of codecs. One of them will be the audio codec. For my Acer Nitro 5, the codec is `Realtek ALC295`. For my previous Lenovo laptop, it was `Realtek ALC236`.
 
-```bash[class="command-line"]
+```bash
 cat /proc/asound/card*/codec* | grep Codec
 ```
 
@@ -34,7 +34,7 @@ I suggest creating a file `hda-model.conf` in `/etc/modprobe.d` (it needs root a
 
 This can be done easily in one line with the following command, which can be safely run again to try different models:
 
-```bash[class="command-line"]
+```bash
 echo "options snd-hda-intel model=dell-headset-multi" | sudo tee /etc/modprobe.d/hda-model.conf
 ```
 
@@ -58,7 +58,7 @@ If you have a laptop, you may want to disable the internal microphone so that on
 
 Install the alsa-tools package:
 
-```bash[class="command-line"]
+```bash
 sudo apt install alsa-tools-gui # Debian/Ubuntu
 sudo dnf install alsa-tools     # Fedora
 sudo pacman -S alsa-tools       # Arch Linux
@@ -66,7 +66,7 @@ sudo pacman -S alsa-tools       # Arch Linux
 
 Launch hdajackretask with root privileges:
 
-```bash[class="command-line"]
+```bash
 sudo hdajackretask
 ```
 

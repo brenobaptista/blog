@@ -12,7 +12,7 @@ Check the [RSS 2.0 specification page](https://validator.w3.org/feed/docs/rss2.h
 
 Create a `lib/rss.ts` file and add this code (modify it to fit your case):
 
-```tsx[class="line-numbers"]
+```tsx
 import fs from 'fs'
 import { Post } from './posts'
 
@@ -59,7 +59,7 @@ You may notice that the indentation seems a little weird, but it's required to m
 
 Import the `generateRss` function in the `pages/index.tsx` file and add it to the `getStaticProps` to make sure Next.js will call this function during the build of the `pages/index.tsx` page in production and generate the sitemap.
 
-```tsx[class="line-numbers"]
+```tsx
 export async function getStaticProps() {
   // ...
 
@@ -77,7 +77,7 @@ I implemented a function called getSortedPostsData that is a method that parses 
 
 The last step is to add a link to the RSS feed inside your <head> tag. You should put the code inside `pages/_document.tsx` to make it available to all pages. This code is responsible to tell search engine crawlers that this page has an alternate version.
 
-```tsx[class="line-numbers"]
+```tsx
 <link
   rel='alternate'
   type='application/rss+xml'

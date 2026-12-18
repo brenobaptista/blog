@@ -33,7 +33,7 @@ These are the plugins most people use with Zsh:
 
 - [zsh-users/zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions/blob/master/INSTALL.md#oh-my-zsh): It suggests commands using your history while you type (like a fuzzy finder).
 
-```bash[class="line-numbers"]
+```bash
 plugins=(
   git
   zsh-autosuggestions
@@ -53,6 +53,6 @@ You can choose other update modes by uncommenting one of the lines in your `~/.z
 
 ### Disable automatic updates
 
-```bash[class="line-numbers"]
+```bash
 zstyle ':omz:update' mode disabled
 ```

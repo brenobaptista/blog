@@ -12,7 +12,7 @@ I'm using markdown files to manage my blog posts, but there is also a way to dyn
 
 Create a `lib/sitemap.ts` file and add this code (modify it to fit your case):
 
-```tsx[class="line-numbers"]
+```tsx
 import fs from 'fs'
 import { Post } from './posts'
 
@@ -50,7 +50,7 @@ You may notice that the indentation seems a little weird, but it's required to m
 
 Import the `generateSitemap` function in the `pages/index.tsx` file and add it to the `getStaticProps` to make sure Next.js will call this function during the build of the `pages/index.tsx` page in production and generate the sitemap.
 
-```tsx[class="line-numbers"]
+```tsx
 export async function getStaticProps() {
   // ...
 
@@ -72,7 +72,7 @@ You can use `robots.txt` to tell search engines where is your sitemap instead of
 
 This is my `public/robots.txt` so you can modify it to fit your case:
 
-```markup[class="line-numbers"]
+```text
 User-agent: *
 Disallow:
 

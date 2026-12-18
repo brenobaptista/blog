@@ -10,25 +10,25 @@ date: '2024-07-07'
 
 Gain Admin Privileges:
 
-```bash[class="command-line"]
+```bash
 sudo su
 ```
 
 Check Current Status:
 
-```bash[class="command-line"]
+```bash
 cat /sys/bus/platform/drivers/ideapad_acpi/VPC2004:00/conservation_mode
 ```
 
 Activate Conservation Mode:
 
-```bash[class="command-line"]
+```bash
 echo 1 > /sys/bus/platform/drivers/ideapad_acpi/VPC2004:00/conservation_mode
 ```
 
 Deactivate Conservation Mode:
 
-```bash[class="command-line"]
+```bash
 echo 0 > /sys/bus/platform/drivers/ideapad_acpi/VPC2004:00/conservation_mode
 ```
 

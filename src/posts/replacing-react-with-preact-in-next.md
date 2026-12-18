@@ -12,7 +12,7 @@ It is very simple to do that:
 
 2. Create `next.config.js` with the following code:
 
-```js[class="line-numbers"]
+```js
 module.exports = {
   webpack: (config, { dev, isServer }) => {
     // Replace React with Preact only in client production build
@@ -35,7 +35,7 @@ Build the project to check the bundle size difference.
 
 - Before:
 
-```bash[class="line-numbers"]
+```bash
 Page                                Size     First Load JS
 ┌ ● /                               15 kB           110 kB
 ├   /_app                           0 B            78.7 kB
@@ -57,7 +57,7 @@ Page                                Size     First Load JS
 
 - After:
 
-```bash[class="line-numbers"]
+```bash
 Page                                Size     First Load JS
 ┌ ● /                               15.6 kB        76.2 kB
 ├   /_app                           0 B            44.4 kB

@@ -35,7 +35,7 @@ We start by implementing a lock mechanism to prevent multiple concurrent token r
 
 We set the flag to true when a refresh operation starts and set it to false when it's complete. This will effectively block other refresh requests until the current one is finished.
 
-```tsx[class="line-numbers"]
+```tsx
 const refreshLock = async () => {
   const isRefreshLocked = getCookie(AppCookie.RefreshLock)
 
@@ -73,7 +73,7 @@ const waitForRefreshCompletion = () =>
 
 This is the code that only the first request should execute. It requests new tokens and saves them as cookies:
 
-```tsx[class="line-numbers"]
+```tsx
 const oauth2Refresh = async () => {
   try {
     const refreshToken = getCookie(AppCookie.Refresh)
@@ -107,7 +107,7 @@ const oauth2Refresh = async () => {
 
 In errorLink, we call refreshLock when a 401 or 403 error occurs.
 
-```tsx[class="line-numbers"]
+```tsx
 const errorLink = onError(
   ({ graphQLErrors, networkError, operation, forward }: ErrorResponse) => {
     if (graphQLErrors && graphQLErrors?.length > 0) {
@@ -160,7 +160,7 @@ const errorLink = onError(
 
 Apollo Client with SSR (Server-Side Rendering):
 
-```tsx[class="line-numbers"]
+```tsx
 const ssrClient = new ApolloClient({
   // order matters here - put errorLink first so the refresh token flow works
   link: from([errorLink, authLink, httpLink]),

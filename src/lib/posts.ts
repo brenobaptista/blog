@@ -4,9 +4,9 @@ import matter from 'gray-matter'
 import { unified } from 'unified'
 import remarkParse from 'remark-parse'
 import remarkToc from 'remark-toc'
-import remarkPrism from 'remark-prism'
 import remarkRehype from 'remark-rehype'
 import rehypeRaw from 'rehype-raw'
+import rehypeShiki from '@shikijs/rehype'
 import rehypeSlug from 'rehype-slug'
 import rehypeStringify from 'rehype-stringify'
 
@@ -92,11 +92,12 @@ export const getPostData = async (id: string): Promise<PostData> => {
   const processedContent = await unified()
     .use(remarkParse)
     .use(remarkToc)
-    .use(remarkPrism, {
-      plugins: ['line-numbers', 'command-line']
-    })
     .use(remarkRehype, { allowDangerousHtml: true })
     .use(rehypeRaw)
+    .use(rehypeShiki, {
+      themes: { dracula: 'dracula', retro: 'synthwave-84' },
+      defaultColor: false
+    })
     .use(rehypeSlug)
     .use(rehypeStringify)
     .process(matterResult.content)

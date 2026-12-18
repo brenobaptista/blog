@@ -23,7 +23,7 @@ Changing antialiasing to the subpixel option will replace the grayscale pixels w
 
 On Ubuntu-based distributions, you can just run this command:
 
-```bash[class="command-line"]
+```bash
 sudo apt install ubuntu-restricted-extras
 ```
 
