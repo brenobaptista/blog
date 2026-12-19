@@ -9,8 +9,7 @@
     "lint": "eslint .",
     "prettier": "prettier --write src",
     "typecheck": "tsc --noEmit",
-    "prepare": "husky",
-    "dependencies": "bun update -i --latest"
+    "prepare": "husky"
   },
   "dependencies": {
     "@shikijs/rehype": "4.6.1",
