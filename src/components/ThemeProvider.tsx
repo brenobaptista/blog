@@ -1,4 +1,4 @@
-import { useState, useEffect, ReactNode } from 'react'
+import { useState, useSyncExternalStore, ReactNode } from 'react'
 import { ThemeProvider, DefaultTheme } from 'styled-components'
 
 import ThemeContext from '@/contexts/ThemeContext'
@@ -9,18 +9,18 @@ interface IThemeProvider {
 }
 
 const Provider = ({ children }: IThemeProvider) => {
-  const [theme, setTheme] = useState<DefaultTheme>(dracula)
-
-  useEffect(() => {
-    if (localStorage.getItem('theme') === 'retro') {
-      setTheme(retro)
-    }
-  }, [])
+  const savedMode = useSyncExternalStore(
+    () => () => {},
+    () => localStorage.getItem('theme'),
+    () => null
+  )
+  const [mode, setMode] = useState<string | null>(null)
+  const theme: DefaultTheme = (mode ?? savedMode) === 'retro' ? retro : dracula
 
   const toggleTheme = () => {
     const nextTheme = theme.mode === 'retro' ? dracula : retro
 
-    setTheme(nextTheme)
+    setMode(nextTheme.mode)
     localStorage.setItem('theme', nextTheme.mode)
     localStorage.setItem('hasToggledTheme', 'true')
   }
