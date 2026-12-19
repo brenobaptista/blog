@@ -47,6 +47,12 @@ export default createGlobalStyle`
     margin: 16px 0;
   }
 
+  h2,
+  h3,
+  h4 {
+    scroll-margin-top: 4rem;
+  }
+
   abbr {
     cursor: help;
   }
