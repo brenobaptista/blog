@@ -50,8 +50,20 @@ export const BlogHeader = styled.div`
   }
 `
 
+export const YearsWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+`
+
+export const Year = styled.h3`
+  margin: 0 0 24px;
+  font-size: 1rem;
+  color: ${props => props.theme.colors.altText};
+  text-shadow: none;
+`
+
 export const CardsWrapper = styled.div`
-  margin-top: 40px;
   display: flex;
   flex-direction: column;
   gap: 40px 0;

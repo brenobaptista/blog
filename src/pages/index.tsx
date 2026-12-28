@@ -17,6 +17,8 @@ import {
   SocialIcons,
   Intro,
   BlogHeader,
+  YearsWrapper,
+  Year,
   CardsWrapper,
   Card
 } from '@/styles/pages/Home'
@@ -46,6 +48,8 @@ const Home = ({ allPostsData }: IHome) => {
       .toLowerCase()
       .includes(query.toLowerCase())
   )
+
+  const years = [...new Set(posts.map(({ date }) => date.slice(0, 4)))]
 
   return (
     <Layout>
@@ -98,23 +102,32 @@ const Home = ({ allPostsData }: IHome) => {
           <h2>Blog</h2>
           <Search value={query} onChange={setQuery} />
         </BlogHeader>
-        <CardsWrapper>
-          {posts.length ? (
-            posts.map(({ id, title, description, date }) => (
-              <Card key={id}>
-                <Link href={`/posts/${id}`} passHref>
-                  {title}
-                </Link>
-                <div>{description}</div>
-                <small>
-                  <Date date={date} />
-                </small>
-              </Card>
+        <YearsWrapper>
+          {years.length ? (
+            years.map(year => (
+              <section key={year}>
+                <Year>{year}</Year>
+                <CardsWrapper>
+                  {posts
+                    .filter(({ date }) => date.startsWith(year))
+                    .map(({ id, title, description, date }) => (
+                      <Card key={id}>
+                        <Link href={`/posts/${id}`} passHref>
+                          {title}
+                        </Link>
+                        <div>{description}</div>
+                        <small>
+                          <Date date={date} />
+                        </small>
+                      </Card>
+                    ))}
+                </CardsWrapper>
+              </section>
             ))
           ) : (
             <div>No posts found.</div>
           )}
-        </CardsWrapper>
+        </YearsWrapper>
       </section>
     </Layout>
   )
