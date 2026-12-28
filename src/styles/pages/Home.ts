@@ -46,7 +46,7 @@ export const BlogHeader = styled.div`
   margin: 40px 0;
 
   h2 {
-    margin: 0;
+    margin-block: 0;
   }
 `
 

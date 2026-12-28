@@ -32,19 +32,19 @@ export default createGlobalStyle`
     font-size: 2rem;
     line-height: 1.3;
     font-weight: 800;
-    margin: 16px 0;
+    margin-block: 16px;
   }
 
   h2 {
     font-size: 1.6rem;
     line-height: 1.4;
-    margin: 32px 0 16px;
+    margin-block: 32px 16px;
   }
 
   h3,
   h4,
   p {
-    margin: 16px 0;
+    margin-block: 16px;
   }
 
   h2,
