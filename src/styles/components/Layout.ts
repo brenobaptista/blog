@@ -26,14 +26,12 @@ export const Container = styled.div`
 export const Toolbar = styled.header`
   display: flex;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0 16px;
   align-items: center;
+  height: 64px;
   margin-bottom: 32px;
   position: sticky;
   top: 0;
   z-index: 1;
-  padding: 8px;
   border-radius: 0 0 8px 8px;
   background-color: ${props => {
     const transparency = props.theme.mode === 'dracula' ? 'aa' : ''
@@ -42,7 +40,8 @@ export const Toolbar = styled.header`
   backdrop-filter: blur(4px);
 
   a {
-    font-size: 1.4rem;
+    font-size: 1.2rem;
     font-weight: bold;
+    line-height: 64px;
   }
 `
