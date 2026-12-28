@@ -37,7 +37,7 @@ const RetroCursorEffect = () => {
     }
 
     const handleMouseMove = (e: MouseEvent) => {
-      mousePos.current = { x: e.pageX, y: e.pageY }
+      mousePos.current = { x: e.clientX, y: e.clientY }
     }
 
     const animate = () => {
@@ -45,10 +45,15 @@ const RetroCursorEffect = () => {
       const last = lastMousePos.current
 
       setSparkles(prev => {
+        const hasMoved =
+          Math.abs(curr.x - last.x) > 1 || Math.abs(curr.y - last.y) > 1
+
+        // Skip rendering while there is nothing to animate
+        if (!hasMoved && !prev.length) return prev
+
         const updated = [...prev]
 
-        // Create new sparkle if mouse moved
-        if (Math.abs(curr.x - last.x) > 1 || Math.abs(curr.y - last.y) > 1) {
+        if (hasMoved) {
           lastMousePos.current = curr
           if (updated.filter(s => s.type === 'star').length < MAX_SPARKLES) {
             updated.push({

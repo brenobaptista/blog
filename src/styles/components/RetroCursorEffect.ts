@@ -1,7 +1,7 @@
 import styled from 'styled-components'
 
 export const SparkleWrapper = styled.div`
-  position: absolute;
+  position: fixed;
   pointer-events: none;
   z-index: 999;
 `
