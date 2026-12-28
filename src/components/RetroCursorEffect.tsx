@@ -102,7 +102,10 @@ const RetroCursorEffect = () => {
   if (theme.mode !== 'retro') return null
 
   return sparkles.map(sparkle => (
-    <SparkleWrapper key={sparkle.id} $x={sparkle.x} $y={sparkle.y}>
+    <SparkleWrapper
+      key={sparkle.id}
+      style={{ left: sparkle.x, top: sparkle.y }}
+    >
       {sparkle.type === 'star' ? (
         <Star $size={sparkle.size}>
           <StarHorizontal $color={sparkle.color} />

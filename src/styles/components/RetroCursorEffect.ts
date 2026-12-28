@@ -1,9 +1,7 @@
 import styled from 'styled-components'
 
-export const SparkleWrapper = styled.div<{ $x: number; $y: number }>`
+export const SparkleWrapper = styled.div`
   position: absolute;
-  left: ${props => props.$x}px;
-  top: ${props => props.$y}px;
   pointer-events: none;
   z-index: 999;
 `
