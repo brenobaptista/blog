@@ -32,12 +32,7 @@ export const Toolbar = styled.header`
   position: sticky;
   top: 0;
   z-index: 1;
-  border-radius: 0 0 8px 8px;
-  background-color: ${props => {
-    const transparency = props.theme.mode === 'dracula' ? 'aa' : ''
-    return `${props.theme.colors.background}${transparency}`
-  }};
-  backdrop-filter: blur(4px);
+  background-color: ${props => props.theme.colors.background};
 
   a {
     font-size: 1.2rem;
