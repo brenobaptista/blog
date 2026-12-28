@@ -1,12 +1,11 @@
 import { ReactNode } from 'react'
-import Link from 'next/link'
 
 import Footer from '@/components/Footer'
+import Header from '@/components/Header'
 import RetroBrowserTab from '@/components/RetroBrowserTab'
 import RetroCursorEffect from '@/components/RetroCursorEffect'
-import ThemeSwitcher from '@/components/ThemeSwitcher'
 
-import { Container, Toolbar } from '@/styles/components/Layout'
+import { Container } from '@/styles/components/Layout'
 import RetroGlobalStyle from '@/styles/retro-global'
 
 interface ILayout {
@@ -15,10 +14,7 @@ interface ILayout {
 
 const Layout = ({ children }: ILayout) => (
   <Container>
-    <Toolbar>
-      <Link href='/'>Home</Link>
-      <ThemeSwitcher />
-    </Toolbar>
+    <Header />
     <main>{children}</main>
     <Footer />
     <RetroBrowserTab />

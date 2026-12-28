@@ -6,6 +6,7 @@ export default createGlobalStyle`
     padding: 0;
     margin: 0;
     font-family: sans-serif;
+    overflow-x: clip;
   }
 
   a {

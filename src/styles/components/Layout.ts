@@ -23,7 +23,7 @@ export const Container = styled.div`
   }
 `
 
-export const Toolbar = styled.header`
+export const Toolbar = styled.header<{ $isStuck: boolean }>`
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -33,6 +33,19 @@ export const Toolbar = styled.header`
   top: 0;
   z-index: 1;
   background-color: ${props => props.theme.colors.background};
+
+  /* Line across the whole window, wider than the header itself */
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: calc(50% - 50vw);
+    width: 100vw;
+    border-bottom: 1px solid ${props => props.theme.colors.altBackground};
+    opacity: ${props =>
+      props.$isStuck && props.theme.mode !== 'retro' ? 1 : 0};
+    transition: opacity 0.2s;
+  }
 
   a {
     font-size: 1.2rem;
