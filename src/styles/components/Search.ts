@@ -25,6 +25,11 @@ export const Input = styled.input`
   &::placeholder {
     color: ${props => props.theme.colors.altText};
   }
+
+  &:focus-visible {
+    outline: 2px solid ${props => props.theme.colors.primary};
+    outline-offset: 2px;
+  }
 `
 
 export const IconWrapper = styled.span`
