@@ -3,7 +3,6 @@ import { useState, useEffect, useContext } from 'react'
 import ThemeContext from '@/contexts/ThemeContext'
 import {
   Wrapper,
-  Label,
   InvisibleCheckbox,
   Background,
   Toggle
@@ -30,18 +29,14 @@ const ThemeSwitcher = () => {
 
   return (
     <Wrapper>
-      <Label htmlFor='checkbox'>Retro mode</Label>
+      Retro mode
       <InvisibleCheckbox
-        id='checkbox'
         type='checkbox'
         role='switch'
         checked={theme.mode === 'retro'}
         onChange={toggleTheme}
       />
-      <Background
-        htmlFor='checkbox'
-        $startAnnoyingAnimation={startAnnoyingAnimation}
-      >
+      <Background $startAnnoyingAnimation={startAnnoyingAnimation}>
         <Toggle $startAnnoyingAnimation={startAnnoyingAnimation} />
       </Background>
     </Wrapper>
