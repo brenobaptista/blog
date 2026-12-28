@@ -4,6 +4,7 @@ export const Container = styled.div`
   max-width: 768px;
   padding: 16px;
   margin: 16px auto;
+  min-height: ${props => props.theme.mode !== 'retro' && 'calc(100dvh - 32px)'};
   background-color: ${props => props.theme.colors.background};
   border: ${props =>
     props.theme.mode === 'retro'

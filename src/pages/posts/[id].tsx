@@ -4,7 +4,6 @@ import { GetStaticProps, GetStaticPaths } from 'next'
 
 import Date from '@/components/Date'
 import Layout from '@/components/Layout'
-import Separator from '@/components/Separator'
 import { PostData, getAllPostIds, getPostData } from '@/lib/posts'
 import { Body, MorePosts, Card, Placeholder } from '@/styles/pages/Post'
 
@@ -42,31 +41,28 @@ const Post = ({ postData }: IPost) => (
       <Date date={postData.date} />
       <Body dangerouslySetInnerHTML={{ __html: postData.contentHtml }} />
     </article>
-    <>
-      <Separator margin='24px 0 0 0' />
-      <MorePosts>
-        {postData.previousPost ? (
-          <Card>
-            <span>Previous</span>
-            <Link href={`/posts/${postData.previousPost.id}`}>
-              {postData.previousPost.title}
-            </Link>
-          </Card>
-        ) : (
-          <Placeholder />
-        )}
-        {postData.nextPost ? (
-          <Card>
-            <span>Next</span>
-            <Link href={`/posts/${postData.nextPost.id}`}>
-              {postData.nextPost.title}
-            </Link>
-          </Card>
-        ) : (
-          <Placeholder />
-        )}
-      </MorePosts>
-    </>
+    <MorePosts>
+      {postData.previousPost ? (
+        <Card>
+          <span>Previous</span>
+          <Link href={`/posts/${postData.previousPost.id}`}>
+            {postData.previousPost.title}
+          </Link>
+        </Card>
+      ) : (
+        <Placeholder />
+      )}
+      {postData.nextPost ? (
+        <Card>
+          <span>Next</span>
+          <Link href={`/posts/${postData.nextPost.id}`}>
+            {postData.nextPost.title}
+          </Link>
+        </Card>
+      ) : (
+        <Placeholder />
+      )}
+    </MorePosts>
   </Layout>
 )
 

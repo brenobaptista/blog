@@ -15,7 +15,3 @@ export const Badges = styled.div`
   justify-content: center;
   margin: 8px 0 16px;
 `
-
-export const Copyright = styled.div`
-  text-align: center;
-`

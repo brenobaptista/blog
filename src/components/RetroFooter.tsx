@@ -17,17 +17,15 @@ import privacy from '@/public/images/retro/badges/privacy.gif'
 import viewedEyes from '@/public/images/retro/badges/viewed-eyes.gif'
 import wiby from '@/public/images/retro/badges/wiby.gif'
 import y2k from '@/public/images/retro/badges/y2k.gif'
-import Separator from '@/components/Separator'
 import ThemeContext from '@/contexts/ThemeContext'
-import { Webring, Badges, Copyright } from '@/styles/components/RetroFooter'
+import { Webring, Badges } from '@/styles/components/RetroFooter'
 
 const RetroFooter = () => {
   const { theme } = useContext(ThemeContext)
 
   return (
     theme.mode === 'retro' && (
-      <footer>
-        <Separator />
+      <>
         <Webring>
           <a
             href='https://hotlinewebring.club/brenobaptista/previous'
@@ -69,8 +67,7 @@ const RetroFooter = () => {
           <Image unoptimized src={i2001} alt='I wish it was 2001' />
           <Image src={nocodeandrun} alt='No code and run' />
         </Badges>
-        <Copyright>© 2020-{new Date().getFullYear()} Breno Baptista</Copyright>
-      </footer>
+      </>
     )
   )
 }
