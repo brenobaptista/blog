@@ -37,9 +37,9 @@ export const IconWrapper = styled.span`
   right: 12px;
   top: 50%;
   transform: translateY(-50%);
+  line-height: 0;
 
   svg {
-    fill: none;
     stroke: ${props => props.theme.colors.altText};
   }
 `

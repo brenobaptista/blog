@@ -6,14 +6,15 @@ const Magnifier = ({ width, height }: IIcon) => (
     viewBox='0 0 24 24'
     width={width}
     height={height}
+    fill='none'
+    stroke='currentColor'
+    strokeWidth='2'
+    strokeLinecap='round'
+    strokeLinejoin='round'
     aria-hidden='true'
   >
-    <path
-      strokeLinecap='round'
-      strokeLinejoin='round'
-      strokeWidth={2}
-      d='M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z'
-    />
+    <circle cx='11' cy='11' r='8' />
+    <line x1='21' y1='21' x2='16.65' y2='16.65' />
   </svg>
 )
 
