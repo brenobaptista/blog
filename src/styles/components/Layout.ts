@@ -50,6 +50,6 @@ export const Toolbar = styled.header<{ $isStuck: boolean }>`
   a {
     font-size: 1.2rem;
     font-weight: bold;
-    line-height: 64px;
+    line-height: 40px;
   }
 `
