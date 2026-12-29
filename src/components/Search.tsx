@@ -12,7 +12,8 @@ const Search = ({ value, onChange }: ISearch) => (
       type='text'
       value={value}
       onChange={event => onChange(event.target.value)}
-      placeholder='Search posts'
+      placeholder='Search'
+      aria-label='Search posts'
     />
     <IconWrapper>
       <Magnifier width={16} height={16} />

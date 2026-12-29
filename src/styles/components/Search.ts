@@ -2,7 +2,11 @@ import styled from 'styled-components'
 
 export const SearchContainer = styled.div`
   position: relative;
-  max-width: 180px;
+  width: 180px;
+
+  @media screen and (max-width: 480px) {
+    width: 100%;
+  }
 `
 
 export const Input = styled.input`
@@ -17,7 +21,7 @@ export const Input = styled.input`
     props.theme.mode === 'retro'
       ? `1px solid ${props.theme.colors.selector}`
       : 'none'};
-  border-radius: 4px;
+  border-radius: 8px;
   cursor: ${props =>
     props.theme.mode === 'retro' &&
     "url('/images/retro/cursor/text.cur'), text"};
