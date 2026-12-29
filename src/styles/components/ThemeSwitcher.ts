@@ -18,6 +18,12 @@ export const Wrapper = styled.label`
     props.theme.mode === 'retro'
       ? "url('/images/retro/cursor/pointer.cur'), pointer"
       : 'pointer'};
+
+  @media (hover: hover) {
+    &:hover {
+      border-color: ${props => props.theme.colors.primary};
+    }
+  }
 `
 
 export const InvisibleCheckbox = styled.input`
