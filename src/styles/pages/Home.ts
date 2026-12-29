@@ -15,6 +15,7 @@ export const Intro = styled.div`
 
   p {
     max-width: 480px;
+    color: ${props => props.theme.colors.altText};
   }
 `
 
