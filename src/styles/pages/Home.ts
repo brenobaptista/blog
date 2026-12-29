@@ -20,21 +20,21 @@ export const Intro = styled.div`
 `
 
 export const SocialIcons = styled.div`
-  width: 160px;
   padding: 16px 0;
   display: flex;
-  justify-content: space-between;
+  gap: 12px;
 
-  svg {
-    stroke: ${props => props.theme.colors.primary};
+  a {
+    padding: 4px;
+    line-height: 0;
 
-    &:hover {
+    &:hover svg {
       stroke: ${props => props.theme.colors.visited};
     }
   }
 
-  a {
-    line-height: 0;
+  svg {
+    stroke: ${props => props.theme.colors.primary};
   }
 `
 

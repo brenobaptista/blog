@@ -75,7 +75,7 @@ const Home = ({ allPostsData }: IHome) => {
             rel='noreferrer noopener'
             aria-label='GitHub profile'
           >
-            <GitHub width={40} height={40} />
+            <GitHub width={32} height={32} />
           </a>
           <a
             href='https://www.brenobaptista.com/rss.xml'
@@ -83,7 +83,7 @@ const Home = ({ allPostsData }: IHome) => {
             rel='noreferrer noopener'
             aria-label='RSS feed'
           >
-            <RSS width={40} height={40} />
+            <RSS width={32} height={32} />
           </a>
           <a
             href='https://www.linkedin.com/in/breno-baptista/'
@@ -91,7 +91,7 @@ const Home = ({ allPostsData }: IHome) => {
             rel='noreferrer noopener'
             aria-label='LinkedIn profile'
           >
-            <LinkedIn width={40} height={40} />
+            <LinkedIn width={32} height={32} />
           </a>
         </SocialIcons>
       </HomeHeader>
