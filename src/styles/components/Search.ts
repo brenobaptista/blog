@@ -17,11 +17,7 @@ export const Input = styled.input`
   font-family: inherit;
   color: ${props => props.theme.colors.altText};
   background: none;
-  border: 1px solid
-    ${props =>
-      props.theme.mode === 'retro'
-        ? props.theme.colors.selector
-        : props.theme.colors.altBackground};
+  border: 1px solid ${props => props.theme.colors.border};
   border-radius: 8px;
   cursor: ${props =>
     props.theme.mode === 'retro' &&

@@ -8,7 +8,7 @@ export const Container = styled.div`
   background-color: ${props => props.theme.colors.background};
   border: ${props =>
     props.theme.mode === 'retro'
-      ? `1px solid ${props.theme.colors.selector}`
+      ? `1px solid ${props.theme.colors.border}`
       : 'none'};
   border-radius: 8px;
   font-family: ${props => props.theme.mode === 'retro' && 'monospace'};
@@ -41,7 +41,7 @@ export const Toolbar = styled.header<{ $isStuck: boolean }>`
     bottom: 0;
     left: calc(50% - 50vw);
     width: 100vw;
-    border-bottom: 1px solid ${props => props.theme.colors.altBackground};
+    border-bottom: 1px solid ${props => props.theme.colors.border};
     opacity: ${props =>
       props.$isStuck && props.theme.mode !== 'retro' ? 1 : 0};
     transition: opacity 0.2s;

@@ -6,11 +6,7 @@ export const Wrapper = styled.label`
   gap: 12px;
   height: 40px;
   padding: 0 12px;
-  border: 1px solid
-    ${props =>
-      props.theme.mode === 'retro'
-        ? props.theme.colors.selector
-        : props.theme.colors.altBackground};
+  border: 1px solid ${props => props.theme.colors.border};
   border-radius: 8px;
   font-size: 0.6rem;
   font-weight: 500;

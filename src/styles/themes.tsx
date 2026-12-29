@@ -9,8 +9,7 @@ declare module 'styled-components' {
       altText: string
       background: string
       altBackground: string
-      selector: string
-      selectorEdge: string
+      border: string
       visited: string
     }
   }
@@ -24,8 +23,7 @@ export const dracula = {
     altText: '#bababa',
     background: '#21222c',
     altBackground: ' #44475a',
-    selector: '#cccccc',
-    selectorEdge: '#333333',
+    border: '#44475a',
     visited: '#8466ae'
   }
 }
@@ -38,8 +36,7 @@ export const retro = {
     altText: 'gray',
     background: 'black',
     altBackground: 'black',
-    selector: 'gray',
-    selectorEdge: 'gray',
+    border: 'gray',
     visited: 'brown'
   }
 }

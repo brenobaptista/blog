@@ -29,7 +29,7 @@ export const Body = styled.div`
     padding: 24px;
     border: ${props =>
       props.theme.mode === 'retro'
-        ? `1px solid ${props.theme.colors.selector}`
+        ? `1px solid ${props.theme.colors.border}`
         : 'none'};
     border-radius: 8px;
     overflow: auto;
@@ -70,11 +70,7 @@ export const MorePosts = styled.nav`
 
 export const PreviousCard = styled(Link)`
   padding: 16px;
-  border: 1px solid
-    ${props =>
-      props.theme.mode === 'retro'
-        ? props.theme.colors.selector
-        : props.theme.colors.altBackground};
+  border: 1px solid ${props => props.theme.colors.border};
   border-radius: 8px;
 
   &:hover {
