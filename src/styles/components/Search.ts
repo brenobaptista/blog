@@ -11,16 +11,17 @@ export const SearchContainer = styled.div`
 
 export const Input = styled.input`
   width: 100%;
-  padding: 8px 40px 8px 16px;
+  height: 40px;
+  padding: 0 40px 0 16px;
   font-size: 0.8rem;
   font-family: inherit;
-  line-height: 1.5;
   color: ${props => props.theme.colors.altText};
-  background-color: ${props => props.theme.colors.altBackground};
-  border: ${props =>
-    props.theme.mode === 'retro'
-      ? `1px solid ${props.theme.colors.selector}`
-      : 'none'};
+  background: none;
+  border: 1px solid
+    ${props =>
+      props.theme.mode === 'retro'
+        ? props.theme.colors.selector
+        : props.theme.colors.altBackground};
   border-radius: 8px;
   cursor: ${props =>
     props.theme.mode === 'retro' &&
