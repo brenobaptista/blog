@@ -1,11 +1,11 @@
 import Head from 'next/head'
-import Link from 'next/link'
 import { GetStaticProps, GetStaticPaths } from 'next'
 
+import { ArrowLeft, ArrowRight } from '@/components/Icons'
 import Date from '@/components/Date'
 import Layout from '@/components/Layout'
 import { PostData, getAllPostIds, getPostData } from '@/lib/posts'
-import { Body, MorePosts, Card, Placeholder } from '@/styles/pages/Post'
+import { Body, MorePosts, PreviousCard, NextCard } from '@/styles/pages/Post'
 
 export const getStaticPaths: GetStaticPaths = async () => {
   const paths = getAllPostIds()
@@ -41,26 +41,24 @@ const Post = ({ postData }: IPost) => (
       <Date date={postData.date} />
       <Body dangerouslySetInnerHTML={{ __html: postData.contentHtml }} />
     </article>
-    <MorePosts>
-      {postData.previousPost ? (
-        <Card>
-          <span>Previous</span>
-          <Link href={`/posts/${postData.previousPost.id}`}>
-            {postData.previousPost.title}
-          </Link>
-        </Card>
-      ) : (
-        <Placeholder />
+    <MorePosts aria-label='More posts'>
+      {postData.previousPost && (
+        <PreviousCard href={`/posts/${postData.previousPost.id}`}>
+          <span>
+            <ArrowLeft width={18} height={18} />
+            Previous
+          </span>
+          {postData.previousPost.title}
+        </PreviousCard>
       )}
-      {postData.nextPost ? (
-        <Card>
-          <span>Next</span>
-          <Link href={`/posts/${postData.nextPost.id}`}>
-            {postData.nextPost.title}
-          </Link>
-        </Card>
-      ) : (
-        <Placeholder />
+      {postData.nextPost && (
+        <NextCard href={`/posts/${postData.nextPost.id}`}>
+          <span>
+            Next
+            <ArrowRight width={18} height={18} />
+          </span>
+          {postData.nextPost.title}
+        </NextCard>
       )}
     </MorePosts>
   </Layout>

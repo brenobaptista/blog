@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import styled from 'styled-components'
 
 export const Body = styled.div`
@@ -55,19 +56,19 @@ export const Body = styled.div`
   }
 `
 
-export const MorePosts = styled.div`
-  display: flex;
-  gap: 16px 32px;
+export const MorePosts = styled.nav`
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
   margin: 32px 0 16px;
-  font-size: 0.8rem;
+  font-size: ${props => (props.theme.mode === 'retro' ? '0.8rem' : '0.7rem')};
 
-  @media screen and (max-width: 768px) {
-    flex-direction: column;
+  @media screen and (max-width: 480px) {
+    grid-template-columns: 1fr;
   }
 `
 
-export const Card = styled.div`
-  flex: 1;
+export const PreviousCard = styled(Link)`
   padding: 16px;
   border: 1px solid
     ${props =>
@@ -76,20 +77,24 @@ export const Card = styled.div`
         : props.theme.colors.altBackground};
   border-radius: 8px;
 
-  &:first-child {
-    text-align: right;
-
-    @media screen and (max-width: 768px) {
-      text-align: left;
-    }
+  &:hover {
+    border-color: ${props => props.theme.colors.primary};
+    text-decoration: none;
   }
 
   span {
-    display: block;
-    color: ${props => props.theme.colors.text};
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: ${props => props.theme.colors.altText};
   }
 `
 
-export const Placeholder = styled.div`
-  flex: 1;
+export const NextCard = styled(PreviousCard)`
+  grid-column: -2;
+  text-align: right;
+
+  span {
+    justify-content: flex-end;
+  }
 `
