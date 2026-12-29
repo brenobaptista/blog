@@ -15,7 +15,7 @@ export const Input = styled.input`
   padding: 0 40px 0 16px;
   font-size: 0.8rem;
   font-family: inherit;
-  color: ${props => props.theme.colors.altText};
+  color: ${props => props.theme.colors.text};
   background: none;
   border: 1px solid ${props => props.theme.colors.border};
   border-radius: 8px;
