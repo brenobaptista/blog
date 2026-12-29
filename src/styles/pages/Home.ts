@@ -67,7 +67,7 @@ export const Year = styled.h3`
 export const CardsWrapper = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 40px 0;
+  gap: 32px;
 `
 
 export const Card = styled.div`
