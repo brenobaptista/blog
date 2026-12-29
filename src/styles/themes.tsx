@@ -22,7 +22,7 @@ export const dracula = {
     primary: '#bd93f9',
     text: '#eaeaea',
     altText: '#bababa',
-    background: '#282a36',
+    background: '#21222c',
     altBackground: ' #44475a',
     selector: '#cccccc',
     selectorEdge: '#333333',
